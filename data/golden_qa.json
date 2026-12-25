@@ -1,0 +1,46 @@
+[
+  {
+    "question": "What embedding model does this project use?",
+    "golden_answer": "text-embedding-3-small",
+    "source_sections": [
+      "tech_stack.md"
+    ],
+    "question_type": "lookup",
+    "notes": null
+  },
+  {
+    "question": "How does the system combine dense and sparse retrieval results?",
+    "golden_answer": "Via Reciprocal Rank Fusion (RRF), with configurable weighting such as 0.7 dense / 0.3 sparse.",
+    "source_sections": [
+      "architecture.md"
+    ],
+    "question_type": "lookup",
+    "notes": null
+  },
+  {
+    "question": "What happens if retrieval confidence is too low to answer a question?",
+    "golden_answer": "The system returns a structured response describing what it found, what it couldn't find, and which documents might be worth checking manually, instead of hallucinating an answer.",
+    "source_sections": [
+      "architecture.md"
+    ],
+    "question_type": "lookup",
+    "notes": null
+  },
+  {
+    "question": "How does the reranking step relate to the chunking strategy comparison?",
+    "golden_answer": "They are independent stages: reranking narrows fused candidates to a precise top-5 per query, while the chunking strategy comparison evaluates which of the three chunking approaches produces the best chunks overall across the eval suite.",
+    "source_sections": [
+      "architecture.md",
+      "eval.md"
+    ],
+    "question_type": "multi_hop",
+    "notes": null
+  },
+  {
+    "question": "What is the company's revenue for fiscal year 2030?",
+    "golden_answer": "Not answerable from the indexed documentation.",
+    "source_sections": [],
+    "question_type": "no_answer",
+    "notes": null
+  }
+]

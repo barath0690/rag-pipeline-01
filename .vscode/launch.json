@@ -1,0 +1,40 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "1) Seed index (fixed, reset)",
+      "type": "debugpy", "request": "launch",
+      "program": "${workspaceFolder}/scripts/seed_index.py",
+      "args": ["--strategy", "fixed", "--reset"],
+      "cwd": "${workspaceFolder}", "console": "integratedTerminal"
+    },
+    {
+      "name": "2) Ask a question (CLI)",
+      "type": "debugpy", "request": "launch",
+      "program": "${workspaceFolder}/scripts/ask.py",
+      "args": ["How does the system combine dense and sparse retrieval?"],
+      "cwd": "${workspaceFolder}", "console": "integratedTerminal"
+    },
+    {
+      "name": "3) API (uvicorn)",
+      "type": "debugpy", "request": "launch",
+      "module": "uvicorn",
+      "args": ["src.api.main:app", "--reload", "--port", "8000"],
+      "cwd": "${workspaceFolder}", "console": "integratedTerminal"
+    },
+    {
+      "name": "4) Dashboard (streamlit)",
+      "type": "debugpy", "request": "launch",
+      "module": "streamlit",
+      "args": ["run", "dashboard/app.py"],
+      "cwd": "${workspaceFolder}", "console": "integratedTerminal"
+    },
+    {
+      "name": "5) Run eval",
+      "type": "debugpy", "request": "launch",
+      "module": "src.eval.run_eval",
+      "args": ["--golden", "data/golden_qa.json"],
+      "cwd": "${workspaceFolder}", "console": "integratedTerminal"
+    }
+  ]
+}
